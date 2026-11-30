@@ -3,7 +3,7 @@ import { DAY } from '@/lib/content.js';
 import { LV, plan, stats, decide, gradePrompt, BOT } from '@/lib/game.js';
 import {
   getUser, admin, isCoach, loadLearner, loadAllLearners, patchLearner, getConfig,
-  getSub, setSub, getChat, setChat, claudeJSON, claudeChat, json,
+  getSub, setSub, getChat, setChat, claudeJSON, claudeChat, json, DEMO,
 } from '@/lib/server.js';
 
 export const dynamic = 'force-dynamic';
@@ -51,7 +51,7 @@ const GET_ACTIONS = {
     const mySubs = {};
     (subs || []).forEach((r) => { if (X.P[r.day - 1].open) mySubs[r.day] = r.data; });
     return {
-      auth: true, email: user.email, coach, config: { name: cfg.name },
+      auth: true, email: user.email, coach, demo: DEMO, config: { name: cfg.name },
       learner: { name: L.name, company: L.company, role: L.role, program: L.program, audience: L.audience, extLeft: L.extLeft },
       days, subs: mySubs, chats,
       stats: { xp: X.xp, streak: X.streak, fin: X.fin, passed: X.passed, bossPass: X.bossPass, bossFirst: X.bossFirst, rescued: X.rescued, cert: X.cert, cur: X.cur?.d || null },
