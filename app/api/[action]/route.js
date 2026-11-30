@@ -244,7 +244,7 @@ async function run(req, table, action, body) {
     return json(out);
   } catch (e) {
     console.error(action, e);
-    return json({ error: /SUPABASE_SERVICE_ROLE_KEY/.test(e?.message) ? e.message : 'Lỗi máy chủ, thử lại sau.' }, 500);
+    return json({ error: /SUPABASE_SERVICE_ROLE_KEY/.test(e?.message) ? e.message : /Invalid API key/i.test(e?.message) ? 'Giá trị SUPABASE_SERVICE_ROLE_KEY trên Vercel không đúng. Quản trị viên cần dán lại khoá service_role rồi Redeploy.' : 'Lỗi máy chủ, thử lại sau.' }, 500);
   }
 }
 
