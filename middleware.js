@@ -4,7 +4,11 @@ import { createServerClient } from '@supabase/ssr';
 
 export async function middleware(request) {
   let response = NextResponse.next({ request });
-  const sb = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Thiếu biến môi trường thì bỏ qua thay vì làm sập cả trang.
+  if (!url || !key) return response;
+  try {
+  const sb = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (list) => {
@@ -15,6 +19,7 @@ export async function middleware(request) {
     },
   });
   await sb.auth.getUser();
+  } catch (e) { console.error('middleware', e); }
   return response;
 }
 export const config = { matcher: ['/', '/api/:path*'] };
