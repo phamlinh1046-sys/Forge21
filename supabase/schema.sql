@@ -58,3 +58,10 @@ alter table submissions enable row level security;
 alter table chats enable row level security;
 alter table checkins enable row level security;
 alter table config enable row level security;
+
+-- Dự án Supabase mới không tự cấp quyền bảng cho service_role: cấp rõ ở đây.
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
