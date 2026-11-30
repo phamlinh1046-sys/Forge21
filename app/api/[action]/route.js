@@ -1,5 +1,5 @@
 // Toàn bộ API của ứng dụng. Mọi quyết định (mở khoá, chấm điểm, XP) chạy ở máy chủ, học viên không tự sửa được.
-import { DAY } from '@/lib/content.js';
+import { DAY, DAYS } from '@/lib/content.js';
 import { LV, plan, stats, decide, gradePrompt, BOT } from '@/lib/game.js';
 import {
   getUser, admin, isCoach, loadLearner, loadAllLearners, patchLearner, getConfig,
@@ -81,6 +81,10 @@ const GET_ACTIONS = {
     });
     q.sort((a, b) => a.s.submittedAt - b.s.submittedAt);
     return { queue: q, learners, config: cfg };
+  },
+  async content(user) {
+    if (!isCoach(user)) return { error: 'forbidden', status: 403 };
+    return { days: DAYS.map((x) => ({ d: x.d, t: x.t, x: x.x, o: x.o, ai: x.ai, lv: x.lv, r: x.r, p: x.p || '', cx: !!x.cx, real: !!x.real })) };
   },
   async coachsub(user, url) {
     if (!isCoach(user)) return { error: 'forbidden', status: 403 };
