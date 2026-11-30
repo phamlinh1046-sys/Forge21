@@ -244,7 +244,7 @@ async function run(req, table, action, body) {
     return json(out);
   } catch (e) {
     console.error(action, e);
-    return json({ error: 'Lỗi máy chủ, thử lại sau.' }, 500);
+    return json({ error: /SUPABASE_SERVICE_ROLE_KEY/.test(e?.message) ? e.message : 'Lỗi máy chủ, thử lại sau.' }, 500);
   }
 }
 
